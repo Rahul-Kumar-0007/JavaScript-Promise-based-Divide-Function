@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript - Promise Based Divide Function</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f7;
+            color: #292943;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 32px;
+            margin: 25px 0;
+        }
+
+        .task {
+            background: #ffdf55;
+            padding: 5px 10px;
+        }
+
+        .diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #fafafa;
+            padding: 25px;
+            border: 1px solid #ddd;
+            margin: 30px 0;
+        }
+
+        .js-box {
+            border: 2px solid #aaa;
+            padding: 15px;
+            width: 220px;
+            text-align: center;
+        }
+
+        .js-logo {
+            background: #ffdf55;
+            padding: 10px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .memory {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .memory div {
+            border: 1px solid #aaa;
+            padding: 15px 8px;
+            font-size: 13px;
+        }
+
+        .api {
+            min-width: 200px;
+        }
+
+        .api h3 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .api p {
+            border: 1px solid #aaa;
+            padding: 10px;
+            margin: 5px 0;
+            text-align: center;
+            background: white;
+            font-size: 13px;
+        }
+
+        .arrow {
+            font-size: 25px;
+        }
+
+        .section {
+            margin: 30px 0;
+        }
+
+        .section h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+
+        .section p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        ol {
+            padding-left: 25px;
+        }
+
+        ol li {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .calculator {
+            background: #f7f7fc;
+            border: 1px solid #ddd;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        .calculator h2 {
+            margin-bottom: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .input-box {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #34315f;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            margin-top: 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #55518b;
+        }
+
+        #result {
+            background: white;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-weight: bold;
+            min-height: 50px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #888;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 18px;
+            }
+
+            .heading {
+                font-size: 24px;
+            }
+
+            .input-group {
+                flex-direction: column;
+            }
+
+            .diagram {
+                flex-direction: column;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="heading">
+        <span class="task">Task:</span>
+        JavaScript - Promise-based Divide Function
+    </h1>
+
+    <!-- JavaScript Event Loop Diagram -->
+
+    <div class="diagram">
+
+        <div class="js-box">
+            <div class="js-logo">JS</div>
+
+            <div class="memory">
+                <div>
+                    <b>Memory Heap</b>
+                    <p>🟦 🟩</p>
+                    <p>🟥 🟪</p>
+                </div>
+
+                <div>
+                    <b>Call Stack</b>
+                    <p>━━━━</p>
+                    <p>━━━━</p>
+                    <p>━━━━</p>
+                    <p>━━━━</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="api">
+            <h3>Web APIs</h3>
+            <p>DOM (document)</p>
+            <p>AJAX (XMLHttpRequest)</p>
+            <p>Timeout (setTimeout)</p>
+        </div>
+
+        <div class="arrow">➜</div>
+
+        <div class="api">
+            <h3>Callback Queue</h3>
+            <p>onClick</p>
+            <p>onLoad</p>
+            <p>onDone</p>
+        </div>
+
+        <div class="api">
+            <h3>Event Loop</h3>
+            <p>↻ Processing Tasks</p>
+        </div>
+
+    </div>
+
+    <!-- Objective -->
+
+    <div class="section">
+
+        <h2>Objective:</h2>
+
+        <p>
+            The objective of this assignment is to create a JavaScript
+            function that performs division using Promises. The function
+            should handle cases such as division by zero and return
+            the result or an appropriate error message.
+        </p>
+
+    </div>
+
+    <!-- Tasks -->
+
+    <div class="section">
+
+        <h2>Tasks:</h2>
+
+        <ol>
+            <li>
+                Write a JavaScript function that takes two numbers
+                as input and returns a Promise.
+            </li>
+
+            <li>
+                Resolve the Promise with the division result
+                if the divisor is not zero.
+            </li>
+
+            <li>
+                Reject the Promise with an appropriate error
+                message if the divisor is zero.
+            </li>
+
+            <li>
+                Use then() to display the result and catch()
+                to handle errors.
+            </li>
+        </ol>
+
+    </div>
+
+    <!-- Practical Division Program -->
+
+    <div class="calculator">
+
+        <h2>Promise-based Divide Function</h2>
+
+        <p>Enter two numbers to perform division.</p>
+
+        <div class="input-group">
+
+            <div class="input-box">
+                <label for="num1">Enter First Number</label>
+                <input
+                    type="number"
+                    id="num1"
+                    placeholder="Enter first number"
+                    step="any">
+            </div>
+
+            <div class="input-box">
+                <label for="num2">Enter Second Number</label>
+                <input
+                    type="number"
+                    id="num2"
+                    placeholder="Enter second number"
+                    step="any">
+            </div>
+
+        </div>
+
+        <button id="divideBtn">Divide</button>
+
+        <div id="result">
+            Result will appear here.
+        </div>
+
+    </div>
+
+    <footer>
+        JavaScript Assignment | Promise and Error Handling
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
